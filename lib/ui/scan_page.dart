@@ -70,7 +70,7 @@ class _ScanPageState extends State<ScanPage> {
   @override
   Widget build(BuildContext context) {
     final list = widget.ble.devices.values.toList()
-      ..sort((a, b) => (b.rssi ?? -999).compareTo(a.rssi ?? -999));
+      ..sort((a, b) => (b.rssi).compareTo(a.rssi));
 
     return Scaffold(
       appBar: AppBar(

@@ -66,7 +66,6 @@ class XiaomiProtoDriver {
 
   void _guessVendorUuids(List<DiscoveredService> services) {
     for (final s in services) {
-      // Эвристика: ищем сервисы с короткими UUID в зоне FEE0..FEFF или нестандартные 128-битные, где есть WRITE+NOTIFY char
       final chars = s.characteristics;
       final hasNotify = chars.any((c) => c.isNotifiable);
       final hasWrite = chars
@@ -125,11 +124,11 @@ class XiaomiProtoDriver {
   }
 
   bool _looksChallenge(List<int> p) =>
-      p.length >= 18 && p[0] == 0x10; // пример: 0x10 = CHALLENGE
+      p.length >= 18 && p[0] == 0x10;
   bool _looksAuthOk(List<int> p) =>
-      p.isNotEmpty && p[0] == 0x90; // пример: 0x90 = OK
+      p.isNotEmpty && p[0] == 0x90;
   bool _looksAuthFail(List<int> p) =>
-      p.isNotEmpty && p[0] == 0x91; // пример: 0x91 = FAIL
+      p.isNotEmpty && p[0] == 0x91;
 
   List<int> _extractNonce(List<int> p) => p.sublist(p.length - 16);
 
